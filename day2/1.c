@@ -4,11 +4,10 @@
 int seq_index(char c)
 {
 	char *sequence = "roygbv";
-	int i;
-	for (i=0; i<strlen(sequence); i++) {
-		if (c == sequence[i]) return i;
-	}
+	char *p = strchr(sequence, c);
+	if (p) return p - sequence;
 	printf("Unexpected character: %c\n", c);
+	return 0;
 }
 
 int main()

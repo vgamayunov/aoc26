@@ -16,8 +16,10 @@ int main()
 	grid = malloc(file_size);
 	while (fgets(buf, sizeof(buf), f)) {
 		if (strlen(buf) == 0) break;
-		if (ncols == 0) ncols = strlen(buf);
-		if (buf[ncols-1] == '\n') ncols--;
+		if (ncols == 0) {
+			ncols = strlen(buf);
+			if (buf[ncols-1] == '\n') ncols--;
+		}
 		if (nrows*ncols+ncols >= file_size) {
 			printf("Grid buffer too small");
 			exit(1);
